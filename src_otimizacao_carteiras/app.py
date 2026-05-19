@@ -5,8 +5,10 @@
 #   pip install streamlit plotly yfinance scipy scikit-learn pandas numpy
 #   streamlit run app.py
 import sys
-sys.path.append("../src_otimizacao_carteiras")
-sys.path.append("../models")
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT))
 
 import numpy as np
 import pandas as pd
@@ -17,11 +19,11 @@ from plotly.subplots import make_subplots
 from scipy.cluster import hierarchy
 from sklearn.manifold import MDS
 
-import settings
-from clustering import calcular_distancia, clusterizar, knn_ativo
-from data import preparar_dados
-from monte_carlo import simular_portfolios
-from optimize import otimizar_baseline, otimizar_ml
+from models import settings
+from models.clustering import calcular_distancia, clusterizar, knn_ativo
+from models.monte_carlo import simular_portfolios
+from models.optimize import otimizar_baseline, otimizar_ml
+from src_otimizacao_carteiras.data import preparar_dados
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Configuração da página
