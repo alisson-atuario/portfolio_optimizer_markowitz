@@ -1,0 +1,16 @@
+loguru
+matplotlib
+mkdocs
+numpy
+pandas
+pytest
+python-dotenv
+ruff
+scikit-learn
+scipy
+tqdm
+typer
+yfinance
+plotly
+streamlit
+-e .
