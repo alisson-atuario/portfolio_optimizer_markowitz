@@ -49,6 +49,8 @@ st.markdown(
 # ─────────────────────────────────────────────────────────────────────────────
 st.sidebar.title(":material/settings: Configurações")
 
+run_btn = st.sidebar.button(":material/rocket:  Rodar pipeline", type="primary", use_container_width=True)
+
 with st.sidebar.expander(":material/box:  Universo de ativos", expanded=True):
     tickers_str = st.text_area(
         "Tickers (separados por vírgula)",
@@ -89,7 +91,16 @@ with st.sidebar.expander(":material/casino:  Monte Carlo", expanded=True):
     horizonte = st.slider("Horizonte (dias úteis)", 21, 504, int(settings.HORIZONTE), step=21)
     alpha = st.slider("α (VaR/CVaR)", 0.01, 0.20, float(settings.ALPHA), step=0.01)
 
-run_btn = st.sidebar.button(":material/rocket:  Rodar pipeline", type="primary", use_container_width=True)
+st.sidebar.divider()
+st.sidebar.markdown("### :material/alternate_email: Contato")
+st.sidebar.markdown(
+    """
+- :material/link: [LinkedIn](https://www.linkedin.com/in/alisson-ursulino-a746471a4)
+- :material/work: [Portfolio](https://alisson-atuario.github.io/)
+- :material/stacked_email: [Email](mailto:alisson.atuario@gmail.com)
+- :material/nest_heat_link_gen_3: [Instagram](https://www.instagram.com/atualisson/)
+"""
+)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Pipeline cacheado
